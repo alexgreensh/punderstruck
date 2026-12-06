@@ -17,11 +17,14 @@
 - Topic: Coffee
 - Tier 1 Handles: brew, bean, grind, espresso, filter, roast
 - Tier 2 Handles: cupping, extraction, tamp, crema
-- Third-Association Rule: Discard "tired" and "caffeine". Look for "mugging", "grounds", "depresso".
+- Third-Association Rule: Discard "tired" and "caffeine".
+- **Banned Five (Predictability Veto)**: depresso, "a latte", grounds for divorce, "brewtiful",
+  espresso-yourself. All real puns. All already on a mug. Banned before the probe ran.
 
 **Step 2: The Connector Search**
-- Datamuse yields: `mug` (polysemy: cup / crime), `brew` -> `blew` (homophone).
-- Winner: `mug` (High cognitive distance: coffee -> crime).
+- Probe POLYSEMY block yields `mug` (a cup / a criminal / the face / to rob) and `grind`
+  (crush to powder / the daily grind / a skateboard trick).
+- Winner: `mug` (widest gap: coffee shop -> police station).
 
 **Step 3: Map the Two Stories (Greg Dean)**
 - 1st Story (Target Assumption): A coffee cup in a coffee shop.
@@ -37,19 +40,24 @@
 - Length: 14 words. Punchline word "mugging" is at the absolute end.
 
 **Step 6: Critique**
-- Score: 24/25. Passes the Bar Test.
+- Score: 28/30, Freshness 4/5. Passes the Bar Test.
+- Runner-up cull: "a depresso" was drafted and killed by the Freshness veto (1/5, it is on the
+  Banned Five). Only one runner-up cleared 21/30, so only one gets served. This is normal.
 
 ### Step 7: CORRECT OUTPUT (what the user actually sees)
 
 ```
-A coffee cup walked into a police station. It wanted to report a mugging.
+A coffee cup walked into the 14th precinct at two in the morning to report a mugging.
 
-A few more that were fighting for the spot:
-What do you call a sad cup of coffee? A depresso.
-I only date people who use pour-over. I need someone with a good filter.
+One more that was fighting for the spot:
+Dave quit the cafe after nine years behind the counter. He said it was the daily grind.
 
 I regret nothing and neither should you.
 ```
+
+*Note the two upgrades over a flat version: "the 14th precinct at two in the morning" is the
+Specificity Pass doing free work, and the runner-up list is one line long because padding it
+would have meant serving a banned pun.*
 
 ---
 
@@ -76,7 +84,7 @@ I regret nothing and neither should you.
 - The setup is appropriately contrived and wordy. This increases the groan factor.
 
 **Step 6: Critique**
-- Score: 25/25 for Dad Joke criteria. Maximum eye-roll achieved.
+- Score: 27/30, Freshness 4/5. Maximum eye-roll achieved.
 
 ### Step 7: CORRECT OUTPUT (what the user actually sees)
 
@@ -124,3 +132,50 @@ But hey, at least you're good at GitHub. It's the only place you'll ever make a 
 ```
 
 *Note: No sign-off for roasts. The mic drop IS the closer.*
+
+---
+
+## Example 4: `/punderstruck --remix about philosophy` (Remix Mode)
+
+Remix was the weakest mode in the 2026-03-28 eval: it kept defaulting to the most famous
+possible reframe without actually changing any words. This example exists to fix that.
+
+### Steps 1-6: INTERNAL PIPELINE (never shown to user)
+
+**Step 1: Banned Five (Predictability Veto)**
+- "I think, therefore I am" returned verbatim with a shrug. Banned: that is a reframe, not a remix.
+- "To be or not to be" with "be" swapped for "bee". Banned, it is on a greetings card.
+- Schrodinger's cat, the trolley problem, "God is dead" with a lowercase joke. All banned.
+
+**Step 2: The Connector Search**
+- Handles probed: philosophy, think, exist, mind, truth.
+- SOUND-ALIKES block returns `exist -> exit (11)`. One phoneme apart, both words extremely
+  common, and the meanings sit in different worlds: being, versus leaving the building.
+- Provenance: that exact line of probe output. Not memory.
+
+**Step 3: Map the Two Stories**
+- 1st Story: Descartes proving his own existence, the most quoted line in Western philosophy.
+- 2nd Story: Descartes using the same reasoning to justify leaving.
+
+**Step 4: Drafting**
+- The swap does all the work, so the original scaffolding stays and one word moves.
+- The pun word lands on the final syllable, where it belongs.
+
+**Step 6: Critique**
+- Effortless Activation 5, Surprising 4, Groan 4, Brevity 5, Funny 4, Freshness 4. Total 26/30.
+- Compare to the eval's old first draft, "AI think, therefore AI am", which scored 13/25 and was
+  correctly rejected: it changed no words, so it was never a remix at all.
+
+### Step 7: CORRECT OUTPUT (what the user actually sees)
+
+```
+I think, therefore I exit.
+
+One more that was fighting for the spot:
+The unexamined life is not worth living. The over-examined one is not worth attending.
+
+Descartes would have hated this. He'd have left.
+```
+
+*The rule this demonstrates: a remix must move at least one word. If the original survives
+intact, you wrote a caption, not a joke.*

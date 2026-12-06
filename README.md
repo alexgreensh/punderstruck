@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>The pun skill your AI agent didn't know it needed.</strong><br>
-  Real-time phonetic discovery. Comedy theory. A 17/25 quality bar.<br>
+  Real-time phonetic discovery. Comedy theory. A 21/30 quality bar.<br>
   No recycled jokes. No "lettuce" puns. No mercy.
 </p>
 
@@ -30,7 +30,7 @@ This happens because LLMs generate puns from training data. They're pulling from
 
 Punderstruck doesn't retrieve puns. It **discovers** them.
 
-The skill queries the [Datamuse API](https://www.datamuse.com/api/) in real time for phonetic collisions (sounds-like, homophones, compound splits), then builds puns from scratch using structured comedy construction (punchline-first method). Every candidate gets scored against five quality criteria. Only puns scoring 17/25 or higher get served.
+The skill queries the [Datamuse API](https://www.datamuse.com/api/) in real time for word senses and phonetic collisions (polysemy, phrase collisions, compound splits, frequency-ranked sound-alikes), then builds puns from scratch using structured comedy construction (punchline-first method). Every candidate gets scored against six quality criteria. Only puns scoring 21/30 or higher, with no vetoes, get served.
 
 The entire pipeline runs silently behind tool calls. You see the pun. Nothing else.
 
@@ -113,15 +113,17 @@ You: "punderstruck AI"
                     |
          [Extract handles: AI, neural, model, training, weight, layer...]
                     |
-         [Query Datamuse: sounds-like, homophones, compound splits]
+         [Ban the five puns everyone already makes about this topic]
+                    |
+         [Query Datamuse: word senses, phrase collisions, compounds, sound-alikes]
                     |
          [Analyze collisions for cognitive distance]
                     |
          [Build punchlines: highest-distance pairs first]
                     |
-         [Score 5 candidates on 5 criteria (/25)]
+         [Score 5 candidates on 6 criteria (/30)]
                     |
-         [Serve only survivors (17/25 minimum)]
+         [Serve only survivors (21/30 minimum, funny + fresh vetoes)]
                     |
 You see: "I asked my AI to lose some parameters, but it told me to weight."
 ```
@@ -130,15 +132,22 @@ The pipeline prioritizes **polysemy** (same word, genuinely different meanings) 
 
 ## Quality Control
 
-Five criteria, scored 1-5 each. Total out of 25.
+Six criteria, scored 1-5 each. Total out of 30.
 
 1. **Effortless Activation**: Does the double meaning land instantly?
 2. **Surprising Punchline**: Could you predict it? (You shouldn't be able to.)
 3. **Groan-Worthy**: The good kind. The involuntary, full-body kind.
 4. **Setup Brevity**: Short setups hit harder. Target: 8-20 words.
 5. **Actually Funny**: Score below 3/5 and the pun gets eliminated. No exceptions. This criterion has veto power.
+6. **Freshness**: Has a stranger met this exact collision before? Also veto power, also no exceptions.
 
-**Minimum to serve: 17/25.** If nothing clears the bar, the skill digs deeper instead of serving mediocre material.
+**Minimum to serve: 21/30**, with all three vetoes clear. If nothing clears the bar, the skill digs deeper instead of serving mediocre material.
+
+Freshness is the criterion that earns its keep. The other five cannot tell the difference between
+a good pun and a famous one: "the EV driver was charged with assault and battery" scores near
+top marks on all of them and is still a bad answer, because you have already heard it. So before
+any tool runs, the skill writes down the five puns everyone makes about the topic and bans them.
+The sixth pun is the one worth having.
 
 ## Compatibility
 
