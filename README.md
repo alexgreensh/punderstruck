@@ -1,99 +1,100 @@
 <p align="center">
-  <img src="assets/punderstruck-logo.png" alt="Punderstruck Logo" width="120" />
+  <img src="assets/punderstruck-hero.jpg" alt="Punderstruck: a duck-rabbit comedian in a bow tie tells a joke at a microphone. Above it, a tooth and a calculator joined by an arrow. The line reads: Dr. Evans told me I had advanced calculus. The front row groans, facepalms, and cries laughing." width="900" />
 </p>
-
-<h1 align="center">Punderstruck</h1>
 
 <p align="center">
   <strong>The pun skill your AI agent didn't know it needed.</strong><br>
-  Real-time phonetic discovery. Comedy theory. A 21/30 quality bar.<br>
-  No recycled jokes. No "lettuce" puns. No mercy.
+  It discovers fresh double meanings instead of reciting the puns you've already heard.
 </p>
 
 <p align="center">
-  <img src="assets/punderstruck-hero.png" alt="Punderstruck Hero" width="600" />
+  <a href="https://github.com/alexgreensh/punderstruck/releases/latest"><img src="https://img.shields.io/github/v/release/alexgreensh/punderstruck?label=version&color=FFB000" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/blind%20A%2FB-%2B54%25%20fresher-FF5A4E" alt="Blind A/B: 54% fresher">
+  <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-2EC4B6" alt="License: PolyForm Noncommercial">
 </p>
 
 ---
 
 ## The Problem
 
-Ask any AI to make a pun. Go ahead. You'll get one of three things:
+Ask any AI for a pun. You'll get one of three things:
 
-1. **A pun from 2019** that your uncle already forwarded in a family group chat
-2. **A pun so obvious** the audience can finish it before you do
-3. **Something that isn't actually a pun** but the AI is very proud of it anyway
+1. **A pun from 2009** that your uncle already forwarded to the family group chat
+2. **A pun so obvious** the audience finishes it before you do
+3. **Something that isn't a pun at all**, delivered with total confidence
 
-This happens because LLMs generate puns from training data. They're pulling from memory, not discovering new connections. The result is the comedy equivalent of reheated leftovers.
+Language models make puns from memory, and the most likely pun is exactly the one everyone has heard. Ask about electric cars and you get "arrested for battery." Every time.
+
+## Meet the Mascot
+
+<p align="center">
+  <img src="assets/double-take.svg" alt="Animated: the duck-rabbit mascot tilts its head while the caption flips between 'a duck?' and 'a rabbit?'. Next to it: 'Dr. Evans told me I had advanced calculus.' Calculus is the hard math you never finished, and calculus is the tartar on your teeth." width="760" />
+</p>
+
+That's a duck. Or a rabbit. It's both, the whole time, and your brain flips between them. A pun works exactly the same way: one line, two meanings, both true at once. Punderstruck's whole job is finding the second meaning nobody has used yet.
 
 ## What Punderstruck Does Differently
 
-Punderstruck doesn't retrieve puns. It **discovers** them.
+It **discovers** puns instead of retrieving them:
 
-The skill queries the [Datamuse API](https://www.datamuse.com/api/) in real time for word senses and phonetic collisions (polysemy, phrase collisions, compound splits, frequency-ranked sound-alikes), then builds puns from scratch using structured comedy construction (punchline-first method). Every candidate gets scored against six quality criteria. Only puns scoring 21/30 or higher, with no vetoes, get served.
+1. **Bans the obvious first.** Before any tool runs, it writes down the five puns everyone makes about your topic and bans them.
+2. **Mines real double meanings.** A bundled probe queries the [Datamuse API](https://www.datamuse.com/api/) for dictionary senses, phrase collisions, hidden words and frequency-ranked sound-alikes.
+3. **Builds punchline-first.** The pun word goes last, never in the setup, with a named person instead of "a guy."
+4. **Tests every line.** The Double Reading Test (both meanings must actually work), the Cover-Up Test (if you can guess the punchline, it's been done), and a lint script that catches spoiled setups, banned puns and leaked reasoning.
+5. **Serves only survivors.** 21/30 or better on six criteria, with three veto gates. Nothing clears the bar? It digs deeper instead of padding.
 
-The entire pipeline runs silently behind tool calls. You see the pun. Nothing else.
+You see the joke. None of the machinery.
 
-**Generic AI pun** (what you're used to):
-> Why did the AI go to therapy? Because it had too many issues with its layers!
+## Does It Work? Blind-Tested.
 
-**Punderstruck** (what this skill produces):
-> I asked my AI to lose some parameters, but it told me to weight.
+Same engine, five matched topics, three independent judges scoring a shuffled list with no idea which version wrote what:
 
-One was pulled from training data. The other was built from a Datamuse collision between "weight" and "wait" applied to the neural network domain. That's the difference between retrieval and discovery.
+| | Funny (1-5) | Fresh (1-5) |
+|---|---|---|
+| Before (v1) | 2.47 | 2.27 |
+| After (v2, the method above) | **3.09** (+25%) | **3.51** (+54%) |
+
+The six lowest-scoring lines in the whole set were all famous puns from the old version. What changed, topic by topic:
+
+| Topic | The pun everyone makes | What Punderstruck found |
+|---|---|---|
+| Dentists | "He gave me a plaque." | "I failed basic algebra three times in college. So it was a massive shock when Dr. Evans told me I had advanced calculus." |
+| Therapy | "It was a Freudian slip." | "My carpenter Dennis just started therapy, and he's already built a fantastic coping mechanism." |
+| Vinyl records | "He gave me a lot of spin." | "Trevor the audiophile got kicked out of the anarchist group. He kept calling for thirty-three revolutions per minute." |
+| Electric cars | "Arrested for battery." | "I got fired from the EV factory for skipping orientation. Apparently I missed my induction." |
+
+Method, judge prompt and raw scores live in [`evals/`](evals/). Small sample, model judges, stated plainly in the write-up.
 
 ## Quick Start
 
 ```sh
-# Claude Code (recommended, auto-updates with git pull)
 git clone https://github.com/alexgreensh/punderstruck.git ~/.claude/skills/punderstruck
 ```
 
-Then just type `/punderstruck` in any conversation.
+Then type `/punderstruck` in any conversation, or just ask for a pun.
 
 ## Modes
 
 | Command | What It Does |
 |---------|-------------|
-| `/punderstruck` | Random pun, full pipeline, no topic constraint |
-| `/punderstruck [topic]` | Focused puns on your topic |
-| `/punderstruck --roast [topic]` | Pun-based roasts with adjustable heat (1-4) |
-| `/punderstruck --translate "[phrase]"` | Turns corporate jargon into wordplay |
-| `/punderstruck --remix` | Famous quotes and lyrics, rebuilt as puns |
-| `/punderstruck --compose [format] about [topic]` | Limericks, haiku, sonnets, spoken word, you name it |
-| `/punderstruck --explain` | Delivers the pun, then dissects the comedy mechanics |
-| `brainstorm puns for...` | Collaborative pun consulting for your projects |
+| `/punderstruck [topic]` | One winner and up to two runners-up |
+| `/punderstruck --roast [topic]` | A roast monologue at your chosen heat (1-4) |
+| `/punderstruck --standup [topic]` | A one to two minute stand-up bit |
+| `/punderstruck --translate "[phrase]"` | Corporate jargon, rebuilt as wordplay |
+| `/punderstruck --punchup "[draft]"` | Your flat headline, toast or opener, three ways sharper |
+| `/punderstruck --remix "[quote]"` | Famous quotes and lyrics, rebuilt as puns |
+| `/punderstruck --compose [format] about [topic]` | Limericks, haiku, poems, stories, built to a real punchline |
+| `/punderstruck --explain` | The joke, then a short autopsy of why it works |
+| `brainstorm puns for...` | Names, taglines and angles for your project |
 | `shower thought about [topic]` | Those 2am "wait, actually..." observations |
-| `wordplay on [word]` | Manipulates the word itself, phonetically and structurally |
-| `dad joke about [topic]` | Maximum eye-roll dad jokes via syllable-breakdown setups |
+| `wordplay on [word]` | Bends the word itself |
+| `dad joke about [topic]` | Maximum eye-roll, minimum originality crimes |
 
-Flags combine freely. Natural language works too. "Write me a limerick about sales" activates compose mode automatically.
-
-## Sample Output
-
-**Compose mode** (`/punderstruck --compose limerick about sales`):
-
-> A sales rep obsessed with her funnel,
-> Tried closing through some kind of tunnel.
-> She said with a grin,
-> "I'm piping them in!"
-> Now her pipeline's become departmental.
-
-**Roast mode** (`/punderstruck --roast marketers`, Medium Roast):
-
-> So you're in marketing. Your whole job is impressions, and honestly? You're not making a great one right now.
->
-> You talk about "conversion rates" like you're saving souls. Buddy, you're selling SaaS. Your funnel has more leaks than your strategy has layers, and the best conversion you've ever pulled off is convincing finance to approve another tool.
->
-> You put the "fun" in "funnel," the "con" in "content," and the "pain" in "campaign." And somehow, you're still asking for a bigger budget.
-
-**Shower thought** (`shower thought about meetings`):
-
-> Every meeting could've been an email, but every email could've been a meeting that never happened.
+Flags combine, and plain language works: "write me a limerick about sales" switches to compose mode on its own.
 
 ## Roast Mode
 
-Roast mode is where Punderstruck truly shows its range. Pick a heat level before it starts cooking:
+Pick a heat level before it starts cooking:
 
 | Level | Label | What You Get |
 |-------|-------|-------------|
@@ -102,105 +103,60 @@ Roast mode is where Punderstruck truly shows its range. Pick a heat level before
 | 3 | **Dark Roast** | Sharp and unapologetic. HR might overhear. |
 | 4 | **Espresso Shot** | One devastating line. Maximum damage per word. |
 
-Every roast follows a comedy monologue arc: opener, escalating build with pipeline-sourced puns, callback to earlier material, and a mic drop closer. Espresso mode is different: one line, 10-20 words, maximum devastation per syllable.
+Every roast runs a monologue arc: opener, escalating build, callback, mic drop. It roasts the *archetype*, never a person. The target should laugh hardest.
 
-The skill always roasts the *archetype*, never individuals. The target should laugh the hardest.
-
-## How It Works
-
-```
-You: "punderstruck AI"
-                    |
-         [Extract handles: AI, neural, model, training, weight, layer...]
-                    |
-         [Ban the five puns everyone already makes about this topic]
-                    |
-         [Query Datamuse: word senses, phrase collisions, compounds, sound-alikes]
-                    |
-         [Analyze collisions for cognitive distance]
-                    |
-         [Build punchlines: highest-distance pairs first]
-                    |
-         [Score 5 candidates on 6 criteria (/30)]
-                    |
-         [Serve only survivors (21/30 minimum, funny + fresh vetoes)]
-                    |
-You see: "I asked my AI to lose some parameters, but it told me to weight."
-```
-
-The pipeline prioritizes **polysemy** (same word, genuinely different meanings) over homophones, because Reddit data shows polysemy puns get 35% higher engagement. Every pun must have both meanings simultaneously true in the sentence, which is the #1 rule from cognitive linguistics research.
+> So you're in marketing. Your whole job is impressions, and honestly? You're not making a great one right now.
+>
+> You put the "fun" in "funnel," the "con" in "content," and the "pain" in "campaign." And somehow, you're still asking for a bigger budget.
 
 ## Quality Control
 
-Six criteria, scored 1-5 each. Total out of 30.
+Six criteria, 1-5 each, out of 30:
 
-1. **Effortless Activation**: Does the double meaning land instantly?
-2. **Surprising Punchline**: Could you predict it? (You shouldn't be able to.)
-3. **Groan-Worthy**: The good kind. The involuntary, full-body kind.
-4. **Setup Brevity**: Short setups hit harder. Target: 8-20 words.
-5. **Actually Funny**: Score below 3/5 and the pun gets eliminated. No exceptions. This criterion has veto power.
-6. **Freshness**: Has a stranger met this exact collision before? Also veto power, also no exceptions.
+1. **Effortless Activation** (veto): the second meaning arrives on its own, in about a second.
+2. **Surprising Punchline**: you couldn't have predicted it.
+3. **Groan-Worthy**: the good kind. Involuntary, full-body.
+4. **Setup Brevity**: 8-20 words.
+5. **Actually Funny** (veto): would someone text it to a friend?
+6. **Freshness** (veto): is the *construction* new? A famous pun reworded scores 1.
 
-**Minimum to serve: 21/30**, with all three vetoes clear. If nothing clears the bar, the skill digs deeper instead of serving mediocre material.
-
-Freshness is the criterion that earns its keep. The other five cannot tell the difference between
-a good pun and a famous one: "the EV driver was charged with assault and battery" scores near
-top marks on all of them and is still a bad answer, because you have already heard it. So before
-any tool runs, the skill writes down the five puns everyone makes about the topic and bans them.
-The sixth pun is the one worth having.
+**Minimum to serve: 21/30, all three vetoes clear.** Freshness is the criterion that earns its keep. "The EV driver was charged with assault and battery" scores near the top on the other five and is still a bad answer, because you've heard it. And because chasing freshness can drift into trivia nobody gets (did you know a group of rhinos is a "crash"?), Activation wins every tie.
 
 ## Compatibility
 
-Works with any AI agent that supports custom skills with tool/file access:
-
-- **Claude Code** (recommended)
-- **Windsurf**
-- **Cursor**
-- **Claude Desktop / Cowork**
-- **Codex**
-- **Antigravity** and other skill-compatible agents
-
-Only requirements: internet access (for Datamuse API calls) and a willingness to groan.
+Any agent that supports skills with file and tool access: **Claude Code** (recommended), Claude Desktop and Cowork, Codex, Cursor, Windsurf, Antigravity and others. Tested on Claude Opus 5.5 and Gemini 4 Neon. Needs `python3`, internet access for Datamuse, and a willingness to groan.
 
 ## Installation
 
-**Claude Code (recommended):**
+**Claude Code:**
 ```sh
 git clone https://github.com/alexgreensh/punderstruck.git ~/.claude/skills/punderstruck
 ```
-
 Update anytime with `git -C ~/.claude/skills/punderstruck pull`.
 
-**Rebuild the upload zip locally:**
-```sh
-python3 scripts/build_package.py
-```
+**Claude Desktop / Cowork:** download `punderstruck.zip` from this repo, then **Settings > Capabilities > Add Skill** and upload it. Rebuild it locally with `python3 scripts/build_package.py`.
 
-**Claude Desktop / Cowork:**
-Download `punderstruck.zip` from this repo, then go to **Settings > Capabilities > Add Skill** and upload the zip.
-
-**Other agents (Windsurf, Cursor, etc.):**
-Clone this repo and point your agent's skill configuration at the directory containing `SKILL.md`.
+**Other agents:** clone the repo and point your agent's skill configuration at the folder containing `SKILL.md`.
 
 ## Project Structure
 
 ```
 punderstruck/
-├── SKILL.md                    # Main skill prompt
+├── SKILL.md                    # The skill
+├── references/
+│   ├── pipeline-detailed.md    # Step-by-step construction, rubric, the two tests
+│   ├── bonus-modes.md          # Roast, standup, translate, remix, compose, explain, brainstorm
+│   ├── comedy-theory.md        # Why jokes work
+│   ├── pun-taxonomy.md         # Pun mechanisms ranked by real-world performance
+│   └── worked-examples.md      # Scored walkthroughs for calibration
 ├── scripts/
-│   ├── datamuse_probe.py       # Deterministic sound-alike and seed fetcher
-│   └── build_package.py        # Clean distributable zip builder
-├── LICENSE                     # PolyForm Noncommercial 1.0.0
-├── punderstruck.zip            # Ready-to-upload package (Claude Desktop/Cowork)
-├── assets/
-│   ├── punderstruck-hero.png
-│   └── punderstruck-logo.png
-└── references/
-    ├── pipeline-detailed.md    # Full pun construction pipeline
-    ├── bonus-modes.md          # Roast, translate, remix, compose specs
-    ├── comedy-theory.md        # Comedy construction methodology
-    ├── pun-taxonomy.md         # Pun mechanisms classified by Reddit performance
-    └── worked-examples.md      # Scored examples for calibration
+│   ├── datamuse_probe.py       # Finds the double meanings
+│   ├── pun_lint.py             # Catches spoiled setups, banned puns, leaked reasoning
+│   └── build_package.py        # Builds the upload zip
+├── tests/                      # Offline tests for the probe
+├── evals/                      # The blind A/B behind the numbers above
+├── assets/                     # Hero, logo, the double-take
+└── punderstruck.zip            # Ready-to-upload package
 ```
 
 ## Built By
@@ -214,5 +170,6 @@ punderstruck/
 ---
 
 <p align="center">
+  <img src="assets/punderstruck-logo.svg" alt="" width="56" /><br>
   <em>Made with equal parts comedy theory and questionable life choices.</em>
 </p>

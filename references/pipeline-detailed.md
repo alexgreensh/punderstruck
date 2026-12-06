@@ -3,9 +3,21 @@
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
 > License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
 
-**This file is the authoritative execution reference for the pun construction pipeline, upgraded with the CARLIN Method and Greg Dean's Joke Structure.**
+**This file is the authoritative execution reference for the pun construction pipeline.**
 
 **Every step below marked (INTERNAL) produces ZERO user-visible output. Execute silently. Output nothing between tool calls.**
+
+---
+
+## Contents
+- Step 0: Load theory
+- Step 1: Topic deconstruction and handles (banned five, probe)
+- Step 2: The connector search
+- Step 3: Map the two stories
+- Step 4: Drafting
+- Step 5: Refinement and tightening
+- Step 6: Critique (rubric, Cover-Up Test, Double Reading Test, lint)
+- Step 7: Serve
 
 ---
 
@@ -13,21 +25,16 @@
 
 The SKILL.md file contains the core theory inline. This file provides the detailed execution instructions for each pipeline step.
 
-**Selective reads by mode** (loaded per the Reference Loading table in SKILL.md):
-- Standard/Topic/Multiple/Brainstorm/Shower Thoughts: This file only
-- --roast/--translate/--remix: This file + `bonus-modes.md`
-- --compose/Wordplay/Dad Joke: This file + `bonus-modes.md` + `pun-taxonomy.md`
-- --explain: This file + `bonus-modes.md` + `comedy-theory.md` + `pun-taxonomy.md`
-- Fallback (score < 21): + `worked-examples.md`
+Which files each mode reads is set by the "What to read" table in SKILL.md; that table is the only source.
 
 ---
 
 ## Step 1: TOPIC DECONSTRUCTION & HANDLE EXTRACTION (INTERNAL)
 
-*The CARLIN method requires deep contextual understanding before attempting humor.*
+*Understand the topic the way an insider does before attempting humor.*
 
 **1a. Extract Handles:**
-Extract handles BEFORE launching the subagent, you need them to build the Datamuse query list.
+Extract handles before running the probe; they are its input.
 - **Tier 1 (Obvious)**: 5-8 common associations anyone would think of. (e.g., For "coffee": brew, bean, grind, espresso, filter, roast)
 - **Tier 2 (Insider/Technical)**: 3-5 domain-specific terms only someone IN the field would know. (e.g., For "coffee": cupping, extraction, tamp, crema)
 
@@ -44,9 +51,13 @@ statistically likely pun is exactly the one the audience has already heard.
 a charge", the volt/jolt family, watt/what, and current. Every one of those is a real pun. Every
 one of those is also on a novelty t-shirt. Ban them and go find the sixth.
 
+**No reskinning.** Adding a name or a detail ("Dr. Morales", "a trucker hat") to a famous
+collision ("lost that filling", "cap-size") does not make it fresh. If the connector and its second
+meaning are already a known pun for this topic, Freshness is 1, however new the wrapping.
+
 **1d. Deterministic Probe:**
 Run `python3 scripts/datamuse_probe.py` with the topic and extracted handles.
-- Pass 5-8 handles in one call. It parallelizes and returns in roughly two seconds.
+- Pass up to 8 handles per call (it parallelizes, about two seconds); with more, make a second call.
 - Use `--expand` if the first pass returns a thin handle set.
 - Use `--seeds` only for dad-joke reference material; it is off by default because it returns
   nothing for most topics.
@@ -68,14 +79,16 @@ priority list, so the discipline is simply: exhaust each section before dropping
   deliberately spread apart rather than five rewordings of the same idea. Hunt for the pair with
   the widest gap. A sense marked (slang), (finance), (collective), (nautical) or similar is
   flagged precisely because it sits far from the everyday meaning. *"Crash" means a car
-  accident, a market collapse, and a group of rhinoceroses.* That third one is a joke waiting.
+  accident, a market collapse, and a computer freezing.* Three senses everyone owns, three worlds.
+  A sense marked (collective) or (nautical) is a trap more often than a gift: "a crash of rhinos"
+  is true and new, and nobody's brain fires on it. See the Obscurity rule in SKILL.md.
 - **PHRASE COLLISIONS (Priority 2):** One word that sounds like several words. Rare, and the
   funniest thing the tool returns when it hits. *"Quota" sounds like "quite a." "Stakeholder"
   contains "take hold."*
 - **COMPOUND EMBEDDINGS (Priority 3):** The word hides a smaller word inside it.
 - **SOUND-ALIKES (Priority 4):** Now frequency-ranked, with usage counts in parentheses. Prefer
   high numbers; a collision with a word nobody says is a collision nobody hears.
-- **Syllable Breakdown (For Dad Jokes):** Can a 3-4 syllable word be broken into separate words? (e.g., "African" -> "A-free-can").
+- **Syllable Breakdown (For Dad Jokes):** Can a 3-4 syllable word be broken into separate words? (e.g., "hibernate" -> "Hi, Bear-Nate").
 
 **2b. Build Cognitive Distance Table:**
 - **LOW**: Both domains in same context (skip).
@@ -165,6 +178,15 @@ a way nobody has tried.
 
 **The Bar Test**: Imagine telling this to a stranger at a bar. Laugh/groan = PASS. Blank stare = FAIL.
 
+### The Cover-Up Test (run this before scoring Freshness)
+
+Hide the last word of the punchline and predict it from the setup alone. If the pun word is your
+first guess, a reader will see it coming, and a punchline that predictable has almost always been
+made before: Freshness is 1. This catches what the banned five miss, because the banned five are
+written before you know what the setup will be. It is how "capsize" (kayaking) and "proud to
+serve" (pickleball) get caught. For dad jokes, whose setups are built to telegraph, run it on the
+topic instead: would "bears" alone make you guess "hibernate"?
+
 ### The Double Reading Test (run this before scoring anything)
 
 `comedy-theory.md` cites the EMNLP 2025 finding that language models pattern-match the *shape*
@@ -176,11 +198,14 @@ Write both readings out in full, as complete sentences, internally:
 - **Reading 1:** the sentence with the connector taken in its first sense.
 - **Reading 2:** the sentence with the connector taken in its second sense.
 
-Then check three things:
+Then check four things:
 
 1. Both readings are grammatical.
 2. Both readings make sense on their own, without help from the other.
 3. The two readings mean genuinely different things.
+4. Neither reading leans on an implausible premise just to smuggle the pun word in (claiming you
+   "can't afford" three-dollar dental floss to reach slang "flossing"). If reading one exists only
+   as a ramp to reading two, rewrite the setup.
 
 If any check fails, you have written a sentence that merely *sounds* like a pun. Discard it and
 go back to the probe. The most common failure is a Reading 2 that is grammatical but meaningless,
@@ -188,23 +213,29 @@ which is precisely the failure the research describes, and it is invisible unles
 
 ---
 
+### Lint before you score
+
+Write the candidates to a JSON file and run `python3 scripts/pun_lint.py <file>`. It checks what a
+machine can: the pun word appears only once and lands last, the banned five are absent, no
+em-dashes, no generic "Why did the" subject, 8-20 words. A FAIL means fix the line or drop it.
+Then save the final reply and run `python3 scripts/pun_lint.py --reply <file>` to catch any
+pipeline vocabulary leaking into it.
+
 ## Step 7: SERVE. (ONLY VISIBLE OUTPUT)
 
 **Conversational delivery. No cards. No tables. No gimmicks.**
 
 ### Standard Mode
 1. Lead with the winner. Just the joke. No label, no preamble.
-2. "A few more that were fighting for the spot:" followed by **at most two** runners-up, each of
+2. A short, freshly worded lead-in (never the same phrase twice in a session), followed by **at most two** runners-up, each of
    which cleared the same 21/30 bar. If only the winner cleared it, serve the winner alone and
    skip this line entirely. Never pad. The set is judged by its weakest member.
 3. Fresh sign-off + go-deeper invitation.
 
 ### Dad Joke Mode
-1. Deliver the Q&A dad joke based on the Syllable Breakdown formula.
-2. Add a classic Dad sign-off (e.g., "I'll see myself out.").
+1. Deliver the Q&A dad joke from whichever of the three engines in `pun-taxonomy.md` fits the probe material.
+2. At most one bonus groan, held to the same bar as a runner-up.
+3. Add a dad sign-off written fresh for this joke. Stock lines like "I'll see myself out" are themselves a cliché.
 
 ### Session Continuity (Go Deeper)
-After serving, end with a brief invitation to iterate:
-- **Standard/Topic**: "Want a different angle on [topic]?"
-- **Roast**: "Want me to dial it up? Take a different angle?"
-- **Dad Joke**: "Ready for another eye-roll?"
+End with a brief invitation to iterate, written fresh for this topic and naming a real next angle (the retirees, the noise complaints), never a stock line.

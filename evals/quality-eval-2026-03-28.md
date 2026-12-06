@@ -64,7 +64,7 @@ Command:
 
 ```sh
 cd ~/.codex/skills/skill-creator/scripts
-python3 package_skill.py /Users/alexgreenshpun/CascadeProjects/Prompts/Claude-Skills/punderstruck /tmp/punder_pkg
+python3 package_skill.py <path-to>/punderstruck <output-dir>
 ```
 
 Observed issue:

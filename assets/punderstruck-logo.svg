@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Punderstruck: a duck-rabbit, one drawing with two meanings</title>
+  <defs>
+    <g id="head">
+      <path d="M290 232 C 230 186, 150 150, 74 154 C 46 156, 40 184, 64 198 C 126 232, 200 262, 290 286 Z"/>
+      <path d="M290 280 C 232 270, 160 272, 98 290 C 72 298, 76 326, 104 326 C 170 326, 230 324, 296 320 Z"/>
+      <path d="M222 260 C 216 184, 282 138, 346 146 C 414 156, 456 212, 452 278 C 451 296, 448 310, 442 320 C 424 330, 424 346, 440 350 C 454 356, 452 374, 432 380 C 408 402, 360 414, 312 410 C 252 404, 218 360, 220 310 Z"/>
+    </g>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#FFD23F"/>
+  <g transform="rotate(-10 256 280) translate(4 6)">
+    <use href="#head" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="28" stroke-linejoin="round"/>
+    <use href="#head" fill="#FFF8E7"/>
+    <circle cx="300" cy="226" r="23" fill="#1B1B1F"/>
+    <circle cx="308" cy="218" r="7.5" fill="#FFF8E7"/>
+    <path d="M440 350 C 426 352, 416 346, 410 336" fill="none" stroke="#1B1B1F" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

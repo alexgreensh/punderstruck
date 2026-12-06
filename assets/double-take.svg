@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', 'Arial Rounded MT Bold', ui-sans-serif, system-ui, sans-serif">
+  <title>The double take: one line, two meanings. "Dr. Evans told me I had advanced calculus." Calculus is math, and calculus is tartar on your teeth.</title>
+  <style>
+    .card { fill: #FFF8E7; stroke: #1B1B1F; }
+    .ink  { fill: #1B1B1F; }
+    .sub  { fill: #55525E; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #1C1B22; stroke: #FFD23F; }
+      .ink  { fill: #FFF8E7; }
+      .sub  { fill: #C9C6D2; }
+    }
+    @keyframes take { 0%,42% { transform: rotate(0deg); } 48%,88% { transform: rotate(-14deg); } 94%,100% { transform: rotate(0deg); } }
+    .head { transform-origin: 160px 150px; animation: take 6s ease-in-out infinite; }
+    @keyframes a { 0%,40% { opacity: 1; } 45%,100% { opacity: 0; } }
+    @keyframes b { 0%,45% { opacity: 0; } 50%,88% { opacity: 1; } 93%,100% { opacity: 0; } }
+    .a { animation: a 6s infinite; } .b { animation: b 6s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .head, .a, .b { animation: none; } .b { opacity: 0; } }
+  </style>
+  <defs><g id="dr">
+      <path d="M290 232 C 230 186, 150 150, 74 154 C 46 156, 40 184, 64 198 C 126 232, 200 262, 290 286 Z"/>
+      <path d="M290 280 C 232 270, 160 272, 98 290 C 72 298, 76 326, 104 326 C 170 326, 230 324, 296 320 Z"/>
+      <path d="M222 260 C 216 184, 282 138, 346 146 C 414 156, 456 212, 452 278 C 451 296, 448 310, 442 320 C 424 330, 424 346, 440 350 C 454 356, 452 374, 432 380 C 408 402, 360 414, 312 410 C 252 404, 218 360, 220 310 Z"/>
+    </g></defs>
+  <rect class="card" x="4" y="4" width="892" height="292" rx="28" stroke-width="3"/>
+  <rect x="36" y="36" width="248" height="228" rx="52" fill="#FFD23F"/>
+  <g class="head"><g transform="translate(46 44) scale(0.42) rotate(-10 256 280)">
+    <use href="#dr" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="32" stroke-linejoin="round"/>
+    <use href="#dr" fill="#FFF8E7"/>
+    <circle cx="300" cy="226" r="23" fill="#1B1B1F"/><circle cx="308" cy="218" r="7.5" fill="#FFF8E7"/>
+    <path d="M440 350 C 426 352, 416 346, 410 336" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round"/>
+  </g></g>
+  <g font-size="26" font-weight="800" text-anchor="middle" fill="#1B1B1F">
+    <text class="a" x="160" y="244">a duck?</text>
+    <text class="b" x="160" y="244">a rabbit?</text>
+  </g>
+  <text class="ink" x="326" y="96" font-size="30" font-weight="800">“Dr. Evans told me I had</text>
+  <text class="ink" x="326" y="138" font-size="30" font-weight="800">advanced <tspan fill="#FF5A4E">calculus</tspan>.”</text>
+  <g font-size="24" font-weight="700">
+    <text class="sub a" x="326" y="196">calculus <tspan class="ink">=</tspan> the hard math you never finished</text>
+    <text class="sub b" x="326" y="196">calculus <tspan class="ink">=</tspan> the tartar on your teeth</text>
+  </g>
+  <text class="sub" x="326" y="246" font-size="20" font-weight="600">Both meanings true at once. That is the whole job.</text>
+</svg>

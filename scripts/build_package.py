@@ -19,12 +19,17 @@ EXCLUDED_NAMES = {
     ".DS_Store",
     ".gitignore",
     "punderstruck.zip",
+    "README.md",
+    "check_file_size.py",
+    ".file-size-allow",
 }
 
 EXCLUDED_PARTS = {
     ".git",
     "__pycache__",
     "evals",
+    "assets", "tests",
+    ".github",
 }
 
 

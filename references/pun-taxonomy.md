@@ -3,7 +3,7 @@
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
 > License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
 
-**This file is the authoritative reference for pun classification, quality spectrum, and scoring rubric.**
+**Pun classification and the quality spectrum.** The scoring rubric lives in SKILL.md and `pipeline-detailed.md`. Phrase collisions (one word that sounds like several) rank second in SKILL.md's mechanism order even though they are too rare to show up as their own category in the Reddit data below.
 
 ## Pun Types (Ranked by Reddit Performance)
 
@@ -45,16 +45,15 @@ Taking a figurative expression literally, or vice versa.
 
 ---
 
-## The Dad Joke Formula (Syllable Breakdown)
+## Dad Jokes: three engines
 
-Dad jokes are a specific subspecies of pun. Their DNA requires setup innocence, punchline inevitability, and a specific formula for construction:
+Dad jokes need an innocent setup and a punchline that feels inevitable once you hear it. Ban the five most famous dad jokes on the topic first, then pick whichever engine the probe material supports:
 
-**The Syllable Breakdown Formula:**
-1. **Select:** Find a 3-4 syllable word related to the topic.
-2. **Breakdown:** Break the word into smaller, standalone English words.
-   - Example: "African" -> "A" + "Free" + "Can"
-3. **Draft the Setup:** Write a contrived setup that explicitly addresses every single component. The more contrived and wordy the setup, the better the eye-roll.
-   - Example: "What do you call 'a' tin of peas ('can') that you won in a competition ('free') in The Congo?" -> "A-free-can!"
+1. **Syllable breakdown:** a 3-4 syllable topic word split into standalone words. "hibernate" -> "Hi, Bear-Nate". Write a contrived setup that names every part. Only use it when the split is not already famous; a short word forced into a split ("cap-size") is the classic failure.
+2. **Innocent literalism:** a wholesome Q&A whose answer takes a topic phrase literally through polysemy.
+3. **Bait and switch:** set up a familiar idiom or brand name, then swap its last word for a clean homophone.
+
+Run the banned-five check and the Cover-Up Test on the topic before keeping any of them: the formulas are so well known that their first answer is usually a classic.
 
 ---
 
@@ -89,5 +88,5 @@ Before serving ANY pun, verify ALL of these:
 - [ ] It's NOT a retread of the "top 100 puns" list (novelty check)
 - [ ] It works spoken aloud, not just in text (speakability)
 - [ ] The setup doesn't telegraph the punchline (surprise preserved)
-- [ ] Total length is under 30 words (unless narrative format)
+- [ ] Total length is 8-20 words (unless narrative format)
 - [ ] The "click" happens in 1-2 seconds (not instant, not slow)
