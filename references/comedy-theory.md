@@ -1,7 +1,7 @@
 # Comedy Theory Reference
 
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
-> License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
+> License: Apache 2.0. See LICENSE file in skill root.
 
 **This file is the authoritative reference for comedy science, construction methodology, and craft techniques.**
 

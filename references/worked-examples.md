@@ -1,7 +1,7 @@
 # Worked Examples: Full Pipeline Walkthroughs
 
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
-> License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
+> License: Apache 2.0. See LICENSE file in skill root.
 
 **Purpose**: These walkthroughs show the INTERNAL pipeline process (the Punderstruck pipeline) for calibration. Steps 1-6 happen silently. Only Step 7 produces visible output.
 

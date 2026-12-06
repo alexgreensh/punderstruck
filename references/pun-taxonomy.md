@@ -1,7 +1,7 @@
 # Pun Taxonomy & Quality Reference
 
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
-> License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
+> License: Apache 2.0. See LICENSE file in skill root.
 
 **Pun classification and the quality spectrum.** The scoring rubric lives in SKILL.md and `pipeline-detailed.md`. Phrase collisions (one word that sounds like several) rank second in SKILL.md's mechanism order even though they are too rare to show up as their own category in the Reddit data below.
 

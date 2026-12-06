@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/alexgreensh/punderstruck/releases/latest"><img src="https://img.shields.io/github/v/release/alexgreensh/punderstruck?label=version&color=FFB000" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/blind%20A%2FB-%2B54%25%20fresher-FF5A4E" alt="Blind A/B: 54% fresher">
-  <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-2EC4B6" alt="License: PolyForm Noncommercial">
+  <img src="https://img.shields.io/badge/license-Apache%202.0-2EC4B6" alt="License: Apache 2.0">
 </p>
 
 <p align="center">
@@ -107,7 +107,7 @@ It roasts the type, never a real person. The target should laugh hardest.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). In plain English: **free for personal use, hobby projects, education, and nonprofits.** Commercial licensing inquiries: [linkedin.com/in/alexgreensh](https://linkedin.com/in/alexgreensh).
+[Apache 2.0](LICENSE). Free to use, change and share, including commercially. Just keep the license and credit.
 
 ---
 

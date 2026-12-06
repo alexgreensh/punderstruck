@@ -1,7 +1,7 @@
 # Bonus Modes Reference
 
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
-> License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
+> License: Apache 2.0. See LICENSE file in skill root.
 
 ## Contents
 - The impressiveness bar

@@ -1,11 +1,11 @@
 ---
 name: punderstruck
 description: "Writes fresh puns, roasts and wordplay by mining real double meanings instead of reciting famous jokes. Use for puns, dad jokes, roasts, limericks, jargon translations, quote remixes or brainstorms."
-license: PolyForm Noncommercial 1.0.0. See LICENSE file.
+license: Apache-2.0. See LICENSE file.
 compatibility: "Needs python3 and internet (Datamuse API). Tested on Claude Opus 5.5 and Gemini 4 Neon."
 metadata:
   created_by: Alex Greenshpun (linkedin.com/in/alexgreensh)
-  version: "3.1.0"
+  version: "3.1.1"
 ---
 
 # Punderstruck

@@ -1,7 +1,7 @@
 # The Cold Read
 
 > Created by Alex Greenshpun (linkedin.com/in/alexgreensh)
-> License: PolyForm Noncommercial 1.0.0. See LICENSE file in skill root.
+> License: Apache 2.0. See LICENSE file in skill root.
 
 The author of a joke is the worst judge of it. You know the second meaning before you read the
 line, so it always "arrives instantly" for you, and you scored the setup while building it. That
