@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', 'Arial Rounded MT Bold', ui-sans-serif, system-ui, sans-serif">
-  <title>The double take: one line, two meanings. "Dr. Evans told me I had advanced calculus." Calculus is math, and calculus is tartar on your teeth.</title>
+  <title>The double take: one line, two meanings. "My carpenter Dennis started therapy. He's already built a coping mechanism." A coping mechanism is how you handle feelings, and it is also a thing a carpenter builds.</title>
   <style>
     .card { fill: #FFF8E7; stroke: #1B1B1F; }
     .ink  { fill: #1B1B1F; }
@@ -33,11 +33,11 @@
     <text class="a" x="160" y="244">a duck?</text>
     <text class="b" x="160" y="244">a rabbit?</text>
   </g>
-  <text class="ink" x="326" y="96" font-size="30" font-weight="800">“Dr. Evans told me I had</text>
-  <text class="ink" x="326" y="138" font-size="30" font-weight="800">advanced <tspan fill="#FF5A4E">calculus</tspan>.”</text>
-  <g font-size="24" font-weight="700">
-    <text class="sub a" x="326" y="196">calculus <tspan class="ink">=</tspan> the hard math you never finished</text>
-    <text class="sub b" x="326" y="196">calculus <tspan class="ink">=</tspan> the tartar on your teeth</text>
+  <text class="ink" x="326" y="92" font-size="27" font-weight="800">“My carpenter Dennis started therapy.</text>
+  <text class="ink" x="326" y="132" font-size="27" font-weight="800">He’s already built a <tspan fill="#FF5A4E">coping mechanism</tspan>.”</text>
+  <g font-size="22" font-weight="700">
+    <text class="sub a" x="326" y="192">coping mechanism <tspan class="ink">=</tspan> how you deal with feelings</text>
+    <text class="sub b" x="326" y="192">coping mechanism <tspan class="ink">=</tspan> a gadget he built in his shop</text>
   </g>
   <text class="sub" x="326" y="246" font-size="20" font-weight="600">Both meanings true at once. That is the whole job.</text>
 </svg>

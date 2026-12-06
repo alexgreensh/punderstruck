@@ -5,7 +5,7 @@ license: PolyForm Noncommercial 1.0.0. See LICENSE file.
 compatibility: "Needs python3 and internet (Datamuse API). Tested on Claude Opus 5.5 and Gemini 4 Neon."
 metadata:
   created_by: Alex Greenshpun (linkedin.com/in/alexgreensh)
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Punderstruck
@@ -25,11 +25,10 @@ Allowed extras: `--explain` adds a Comedy Autopsy after the joke. `--roast` asks
 Standard mode, for shape only (vary the wording every time):
 
 ```
-Dr. Evans told me I had advanced calculus.
+My carpenter Dennis started therapy last month. He's already built a coping mechanism.
 
-Two more that fought for the spot:
-My carpenter Dennis is in therapy. Great news, he's already built a coping mechanism.
-Trevor finally joined an anarchist record club. Thirty-three revolutions per minute.
+One more that fought for the spot:
+My doctor said my brain was full of lead. As a marketer, I had one question: are they qualified?
 
 Want a different angle on it?
 ```
@@ -64,6 +63,7 @@ Paths are relative to this skill's folder. Read them in parallel at the start.
 | Roast, standup, translate, remix, punchup, brainstorm, shower thought, explain | `references/pipeline-detailed.md`, `references/bonus-modes.md` |
 | Compose, wordplay, dad joke | the two above plus `references/pun-taxonomy.md` |
 | `--explain` | additionally `references/pun-taxonomy.md` and `references/comedy-theory.md` |
+| Every mode, at step 9 | `references/cold-read.md` |
 | Nothing scores 21 | add `references/worked-examples.md` |
 
 ## The pipeline (silent)
@@ -80,7 +80,8 @@ Copy this checklist into your reasoning and work it in order. `references/pipeli
 6. **Punchline first.** Write the punchline, then the setup backward. Name a specific person, brand or number. End on the pun word.
 7. **Lint.** Write the candidates to a JSON file and run `python3 scripts/pun_lint.py <file>` (format in the script's header; put step 2's banned five in `banned`). Fix or drop every FAIL.
 8. **Score** at least five candidates on the rubric below, after the Double Reading and Cover-Up tests.
-9. **Serve** only what clears the bar. If fewer than one clears it, return to step 4 with the insider handles; after two passes, see Errors.
+9. **Cold Read.** Your own scores are a shortlist, not a verdict: you already know the second meaning, so it always fires for you. Hand the finalists, text only, to a fresh reader per `references/cold-read.md` (a subagent when your agent has one). Keep only lines it explains correctly, needs an everyday meaning for, and would text a friend.
+10. **Serve** only what survives. If nothing does, return to step 4 with the insider handles; after two passes, see Errors.
 
 ## Rules that decide quality
 
@@ -88,7 +89,7 @@ Copy this checklist into your reasoning and work it in order. `references/pipeli
 
 **Ban the construction, not the word.** The banned five kill tired phrasings ("commitment issues"), not the words inside them ("commit"). Everyday senses of common words are the best raw material you have.
 
-**Obscure is not fresh.** Novelty pulls toward senses nobody owns: a group of rhinos is a crash, a cricket chain is 22 yards. True, new, and dead on the page, because the second meaning never fires. Target a sense everyone already owns, used in a way nobody has tried. When freshness and activation disagree, activation wins.
+**Obscure is not fresh.** Novelty pulls toward senses nobody owns: a group of rhinos is a crash, dental tartar is "calculus". True, new, and dead on the page, because the second meaning never fires. Target a sense everyone already owns, used in a way nobody has tried. When freshness and activation disagree, activation wins.
 
 **Both meanings true at once.** The Double Reading Test: write out reading one and reading two in full. Both must be grammatical, both must make sense alone, and they must mean different things. A hollow second reading is pun-shaped, not a pun, and a setup that only exists as a ramp to the pun ("I can't afford floss") fails too.
 

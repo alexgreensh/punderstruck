@@ -14,7 +14,8 @@ Usage:
 
 candidates.json:
   {"banned": ["arrested for battery", "shocking"],
-   "candidates": [{"text": "...", "pun_word": "weight"}],
+   "candidates": [{"text": "...", "pun_word": "weight"},
+                  {"text": "...", "pun_word": "credits", "callback": true}],
    "one_liner": true}
 
 Exit 0 = clean, 1 = at least one FAIL (fix or drop that candidate), 2 = bad input.
@@ -78,7 +79,10 @@ def check_candidate(cand, banned, one_liner):
         else:
             tail = [w for w in ws[positions[-1] + 1:] if w not in STOPWORDS]
             if len(positions) > 1:
-                issues.append(("FAIL", f"'{pun}' appears in the setup too: the Golden Rule, cut the early one"))
+                if cand.get("callback"):
+                    issues.append(("WARN", f"'{pun}' repeats on purpose (callback): make sure the last one carries the new meaning"))
+                else:
+                    issues.append(("FAIL", f"'{pun}' appears in the setup too: the Golden Rule, cut the early one (or mark a deliberate repeat \"callback\": true)"))
             if tail:
                 issues.append(("WARN", f"pun word is not last; {len(tail)} word(s) after it dilute the reveal: {' '.join(tail)}"))
     else:

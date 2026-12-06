@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', 'Arial Rounded MT Bold', ui-sans-serif, system-ui, sans-serif">
+<title>Punderstruck modes, one at a time. Roast: /punderstruck --roast marketers -&gt; When the company started sinking, marketing calmly rearranged the deck. | Translate: /punderstruck --translate &quot;let&#x27;s put a pin in it&quot; -&gt; Translation: let&#x27;s mount it like a rare butterfly. | Punch-up: /punderstruck --punchup &quot;Fresh flowers for every occasion.&quot; -&gt; Fresh flowers for every occasion. Including the ones you caused. | Dad joke: dad joke about Wi-Fi -&gt; Why couldn&#x27;t the novelist get online all week? Router&#x27;s block. | Shower thought: shower thought about online shopping -&gt; In a real store, abandoning a full cart makes you a menace. Online, it gets you ten percent off.</title>
+<style>
+.card { fill: #FFF8E7; stroke: #1B1B1F; } .ink { fill: #1B1B1F; } .sub { fill: #55525E; }
+.pill { fill: #FFF8E7; stroke: #1B1B1F; } .pilltxt { fill: #1B1B1F; }
+.cmdbg { fill: #1B1B1F; } .cmd { fill: #FFD23F; } .hot { fill: #E0453A; } .strike { stroke: #E0453A; }
+.cup { fill: #FFF8E7; stroke: #1B1B1F; } .cupon { fill: #FF5A4E; }
+@media (prefers-color-scheme: dark) {
+  .card { fill: #1C1B22; stroke: #FFD23F; } .ink { fill: #FFF8E7; } .sub { fill: #C9C6D2; }
+  .pill { fill: #1C1B22; stroke: #C9C6D2; } .pilltxt { fill: #C9C6D2; }
+  .cmdbg { fill: #000; } .hot { fill: #FF6B5E; } .cup { fill: #1C1B22; stroke: #FFF8E7; }
+}
+.scene, .lit, .typed, .reveal, .reveal2 { opacity: 0; animation-duration: 30.0s; animation-iteration-count: infinite; }
+@keyframes scene { 0% { opacity: 0; } 1.000% { opacity: 1; } 18.833% { opacity: 1; } 20.000%,100% { opacity: 0; } }
+@keyframes typed { 0%,1.000% { opacity: 0; } 2.000% { opacity: 1; } 18.833% { opacity: 1; } 20.000%,100% { opacity: 0; } }
+@keyframes reveal { 0%,4.667% { opacity: 0; transform: translateY(8px); } 6.000% { opacity: 1; transform: none; } 18.833% { opacity: 1; } 20.000%,100% { opacity: 0; } }
+@keyframes reveal2 { 0%,10.000% { opacity: 0; transform: translateY(8px); } 11.333% { opacity: 1; transform: none; } 18.833% { opacity: 1; } 20.000%,100% { opacity: 0; } }
+.scene { animation-name: scene; } .lit { animation-name: scene; } .typed { animation-name: typed; }
+.reveal { animation-name: reveal; } .reveal2 { animation-name: reveal2; }
+
+.s0 { animation-delay: 0.0s; }
+.s1 { animation-delay: 6.0s; }
+.s2 { animation-delay: 12.0s; }
+.s3 { animation-delay: 18.0s; }
+.s4 { animation-delay: 24.0s; }
+@keyframes bob { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+.bob { transform-origin: 800px 320px; animation: bob 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bob, .scene,.lit,.typed,.reveal,.reveal2 { animation: none; } .s0 { opacity: 1; } }</style>
+<rect class="card" x="4" y="4" width="892" height="352" rx="28" stroke-width="3"/>
+<defs><g id="dr">
+<path d="M290 232 C 230 186, 150 150, 74 154 C 46 156, 40 184, 64 198 C 126 232, 200 262, 290 286 Z"/>
+<path d="M290 280 C 232 270, 160 272, 98 290 C 72 298, 76 326, 104 326 C 170 326, 230 324, 296 320 Z"/>
+<path d="M222 260 C 216 184, 282 138, 346 146 C 414 156, 456 212, 452 278 C 451 296, 448 310, 442 320 C 424 330, 424 346, 440 350 C 454 356, 452 374, 432 380 C 408 402, 360 414, 312 410 C 252 404, 218 360, 220 310 Z"/>
+</g></defs>
+<circle cx="796" cy="290" r="56" fill="#FFD23F"/>
+<g class="bob"><g transform="translate(730 232) scale(0.24) rotate(-10 256 280)">
+<use href="#dr" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="32" stroke-linejoin="round"/>
+<use href="#dr" fill="#FFF8E7"/>
+<path d="M280 222 h44" stroke="#1B1B1F" stroke-width="10" stroke-linecap="round"/>
+<path d="M280 228 a22 16 0 0 0 44 0 Z" fill="#1B1B1F"/>
+<path d="M440 350 C 426 352, 416 346, 410 336" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round"/>
+</g></g>
+<rect class="pill" x="36" y="30" width="86.5" height="36" rx="18" stroke-width="2"/>
+<rect class="lit s0" x="36" y="30" width="86.5" height="36" rx="18" fill="#FFD23F" stroke="#1B1B1F" stroke-width="2"/>
+<text class="pilltxt" x="79.25" y="54" font-size="17" font-weight="800" text-anchor="middle">Roast</text>
+<text class="lit s0" x="79.25" y="54" font-size="17" font-weight="800" text-anchor="middle" fill="#1B1B1F">Roast</text>
+<rect class="pill" x="132.5" y="30" width="128.5" height="36" rx="18" stroke-width="2"/>
+<rect class="lit s1" x="132.5" y="30" width="128.5" height="36" rx="18" fill="#FFD23F" stroke="#1B1B1F" stroke-width="2"/>
+<text class="pilltxt" x="196.75" y="54" font-size="17" font-weight="800" text-anchor="middle">Translate</text>
+<text class="lit s1" x="196.75" y="54" font-size="17" font-weight="800" text-anchor="middle" fill="#1B1B1F">Translate</text>
+<rect class="pill" x="271.0" y="30" width="118.0" height="36" rx="18" stroke-width="2"/>
+<rect class="lit s2" x="271.0" y="30" width="118.0" height="36" rx="18" fill="#FFD23F" stroke="#1B1B1F" stroke-width="2"/>
+<text class="pilltxt" x="330.0" y="54" font-size="17" font-weight="800" text-anchor="middle">Punch-up</text>
+<text class="lit s2" x="330.0" y="54" font-size="17" font-weight="800" text-anchor="middle" fill="#1B1B1F">Punch-up</text>
+<rect class="pill" x="399.0" y="30" width="118.0" height="36" rx="18" stroke-width="2"/>
+<rect class="lit s3" x="399.0" y="30" width="118.0" height="36" rx="18" fill="#FFD23F" stroke="#1B1B1F" stroke-width="2"/>
+<text class="pilltxt" x="458.0" y="54" font-size="17" font-weight="800" text-anchor="middle">Dad joke</text>
+<text class="lit s3" x="458.0" y="54" font-size="17" font-weight="800" text-anchor="middle" fill="#1B1B1F">Dad joke</text>
+<rect class="pill" x="527.0" y="30" width="181.0" height="36" rx="18" stroke-width="2"/>
+<rect class="lit s4" x="527.0" y="30" width="181.0" height="36" rx="18" fill="#FFD23F" stroke="#1B1B1F" stroke-width="2"/>
+<text class="pilltxt" x="617.5" y="54" font-size="17" font-weight="800" text-anchor="middle">Shower thought</text>
+<text class="lit s4" x="617.5" y="54" font-size="17" font-weight="800" text-anchor="middle" fill="#1B1B1F">Shower thought</text>
+<g class="scene s0">
+<rect class="cmdbg" x="36" y="92" width="828" height="50" rx="14"/>
+<text class="cmd typed s0" x="58" y="124" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19" font-weight="600">&gt; /punderstruck --roast marketers</text>
+<path class="cupon" d="M714 104 h24 l-3 26 h-18 Z" stroke="#1B1B1F" stroke-width="2"/>
+<path class="cupon" d="M748 104 h24 l-3 26 h-18 Z" stroke="#1B1B1F" stroke-width="2"/>
+<path class="cup" d="M782 104 h24 l-3 26 h-18 Z" stroke="#1B1B1F" stroke-width="2"/>
+<path class="cup" d="M816 104 h24 l-3 26 h-18 Z" stroke="#1B1B1F" stroke-width="2"/>
+<text class="ink reveal s0" x="40" y="192" font-size="30" font-weight="800">When the company started sinking, marketing calmly</text>
+<text class="ink reveal s0" x="40" y="231.6" font-size="30" font-weight="800">rearranged the <tspan class="hot">deck</tspan>.</text>
+<text class="sub reveal2 s0" x="720" y="320" font-size="20" font-weight="800" text-anchor="end">*gasp-laugh*</text>
+</g>
+<g class="scene s1">
+<rect class="cmdbg" x="36" y="92" width="828" height="50" rx="14"/>
+<text class="cmd typed s1" x="58" y="124" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19" font-weight="600">&gt; /punderstruck --translate &quot;let&#x27;s put a pin in it&quot;</text>
+<text class="ink reveal s1" x="40" y="192" font-size="30" font-weight="800">Translation: let&#x27;s mount it like a rare <tspan class="hot">butterfly</tspan>.</text>
+<text class="sub reveal2 s1" x="720" y="320" font-size="20" font-weight="800" text-anchor="end">*slow nod*</text>
+</g>
+<g class="scene s2">
+<rect class="cmdbg" x="36" y="92" width="828" height="50" rx="14"/>
+<text class="cmd typed s2" x="58" y="124" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19" font-weight="600">&gt; /punderstruck --punchup &quot;Fresh flowers for every occasion.&quot;</text>
+<text class="sub reveal s2" x="40" y="192" font-size="22" font-weight="700">Fresh flowers for every occasion.</text>
+<line class="strike reveal s2" x1="38" y1="185" x2="383.21999999999997" y2="185" stroke-width="3"/>
+<text class="ink reveal2 s2" x="40" y="236" font-size="30" font-weight="800">Fresh flowers for every occasion. Including the</text>
+<text class="ink reveal2 s2" x="40" y="275.6" font-size="30" font-weight="800">ones you <tspan class="hot">caused</tspan>.</text>
+<text class="sub reveal2 s2" x="720" y="320" font-size="20" font-weight="800" text-anchor="end">*buys roses*</text>
+</g>
+<g class="scene s3">
+<rect class="cmdbg" x="36" y="92" width="828" height="50" rx="14"/>
+<text class="cmd typed s3" x="58" y="124" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19" font-weight="600">&gt; dad joke about Wi-Fi</text>
+<text class="ink reveal s3" x="40" y="192" font-size="30" font-weight="800">Why couldn&#x27;t the novelist get online all week?</text>
+<text class="ink reveal s3" x="40" y="231.6" font-size="30" font-weight="800"><tspan class="hot">Router&#x27;s</tspan> block.</text>
+<text class="sub reveal2 s3" x="720" y="320" font-size="20" font-weight="800" text-anchor="end">*audible groan*</text>
+</g>
+<g class="scene s4">
+<rect class="cmdbg" x="36" y="92" width="828" height="50" rx="14"/>
+<text class="cmd typed s4" x="58" y="124" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="19" font-weight="600">&gt; shower thought about online shopping</text>
+<text class="ink reveal s4" x="40" y="192" font-size="27" font-weight="800">In a real store, abandoning a full cart makes you a</text>
+<text class="ink reveal s4" x="40" y="227.64" font-size="27" font-weight="800">menace. Online, it gets you ten percent off.</text>
+<text class="sub reveal2 s4" x="720" y="320" font-size="20" font-weight="800" text-anchor="end">*stares at ceiling*</text>
+</g>
+</svg>

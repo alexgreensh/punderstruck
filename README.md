@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/punderstruck-hero.jpg" alt="Punderstruck: a duck-rabbit comedian in a bow tie tells a joke at a microphone. Above it, a tooth and a calculator joined by an arrow. The line reads: Dr. Evans told me I had advanced calculus. The front row groans, facepalms, and cries laughing." width="900" />
+  <img src="assets/punderstruck-hero.jpg" alt="Punderstruck: a duck-rabbit comedian in a bow tie tells a joke at a microphone. Above it, a hammer and saw and a therapist's couch joined by an arrow. The line reads: My carpenter started therapy. He's already built a coping mechanism. The front row groans, facepalms, and cries laughing." width="900" />
 </p>
 
 <p align="center">
@@ -11,6 +11,10 @@
   <a href="https://github.com/alexgreensh/punderstruck/releases/latest"><img src="https://img.shields.io/github/v/release/alexgreensh/punderstruck?label=version&color=FFB000" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/blind%20A%2FB-%2B54%25%20fresher-FF5A4E" alt="Blind A/B: 54% fresher">
   <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-2EC4B6" alt="License: PolyForm Noncommercial">
+</p>
+
+<p align="center">
+  <img src="assets/modes.svg" alt="Animated reel of five modes. Roast, marketers: When the company started sinking, marketing calmly rearranged the deck. Translate, let's put a pin in it: let's mount it like a rare butterfly. Punch-up, Fresh flowers for every occasion: Including the ones you caused. Dad joke about Wi-Fi: Why couldn't the novelist get online all week? Router's block. Shower thought about online shopping: In a real store, abandoning a full cart makes you a menace. Online, it gets you ten percent off." width="900" />
 </p>
 
 ---
@@ -28,7 +32,7 @@ Language models make puns from memory, and the most likely pun is exactly the on
 ## Meet the Mascot
 
 <p align="center">
-  <img src="assets/double-take.svg" alt="Animated: the duck-rabbit mascot tilts its head while the caption flips between 'a duck?' and 'a rabbit?'. Next to it: 'Dr. Evans told me I had advanced calculus.' Calculus is the hard math you never finished, and calculus is the tartar on your teeth." width="760" />
+  <img src="assets/double-take.svg" alt="Animated: the duck-rabbit mascot tilts its head while the caption flips between 'a duck?' and 'a rabbit?'. Next to it: 'My carpenter Dennis started therapy. He's already built a coping mechanism.' A coping mechanism is how you deal with feelings, and it is also a gadget a carpenter builds in his shop." width="760" />
 </p>
 
 That's a duck. Or a rabbit. It's both, the whole time, and your brain flips between them. A pun works exactly the same way: one line, two meanings, both true at once. Punderstruck's whole job is finding the second meaning nobody has used yet.
@@ -41,7 +45,8 @@ It **discovers** puns instead of retrieving them:
 2. **Mines real double meanings.** A bundled probe queries the [Datamuse API](https://www.datamuse.com/api/) for dictionary senses, phrase collisions, hidden words and frequency-ranked sound-alikes.
 3. **Builds punchline-first.** The pun word goes last, never in the setup, with a named person instead of "a guy."
 4. **Tests every line.** The Double Reading Test (both meanings must actually work), the Cover-Up Test (if you can guess the punchline, it's been done), and a lint script that catches spoiled setups, banned puns and leaked reasoning.
-5. **Serves only survivors.** 21/30 or better on six criteria, with three veto gates. Nothing clears the bar? It digs deeper instead of padding.
+5. **Lets a stranger judge.** The writer of a joke always gets it, so it can't grade itself. Finalists go to a fresh reader who has seen none of the work, must explain each joke, and picks the one they'd actually text a friend. Specialist meanings and anything they've heard before are cut.
+6. **Serves only survivors.** Nothing clears the bar? It digs deeper instead of padding.
 
 You see the joke. None of the machinery.
 
@@ -58,10 +63,8 @@ The six lowest-scoring lines in the whole set were all famous puns from the old 
 
 | Topic | The pun everyone makes | What Punderstruck found |
 |---|---|---|
-| Dentists | "He gave me a plaque." | "I failed basic algebra three times in college. So it was a massive shock when Dr. Evans told me I had advanced calculus." |
 | Therapy | "It was a Freudian slip." | "My carpenter Dennis just started therapy, and he's already built a fantastic coping mechanism." |
 | Vinyl records | "He gave me a lot of spin." | "Trevor the audiophile got kicked out of the anarchist group. He kept calling for thirty-three revolutions per minute." |
-| Electric cars | "Arrested for battery." | "I got fired from the EV factory for skipping orientation. Apparently I missed my induction." |
 
 Method, judge prompt and raw scores live in [`evals/`](evals/). Small sample, model judges, stated plainly in the write-up.
 
@@ -105,9 +108,11 @@ Pick a heat level before it starts cooking:
 
 Every roast runs a monologue arc: opener, escalating build, callback, mic drop. It roasts the *archetype*, never a person. The target should laugh hardest.
 
-> So you're in marketing. Your whole job is impressions, and honestly? You're not making a great one right now.
+> Marketers, I'd roast you properly, but you'd just crop out the insults and post the rest as a testimonial.
 >
-> You put the "fun" in "funnel," the "con" in "content," and the "pain" in "campaign." And somehow, you're still asking for a bigger budget.
+> Dan swears the new tagline is completely original, and in fairness, it's great copy. Your CMO hasn't seen a gym since 2019, yet somehow she still teaches spin.
+>
+> But you'll be fine. When this company finally starts sinking, marketing won't panic. You'll calmly rearrange the deck.
 
 ## Quality Control
 
@@ -120,7 +125,7 @@ Six criteria, 1-5 each, out of 30:
 5. **Actually Funny** (veto): would someone text it to a friend?
 6. **Freshness** (veto): is the *construction* new? A famous pun reworded scores 1.
 
-**Minimum to serve: 21/30, all three vetoes clear.** Freshness is the criterion that earns its keep. "The EV driver was charged with assault and battery" scores near the top on the other five and is still a bad answer, because you've heard it. And because chasing freshness can drift into trivia nobody gets (did you know a group of rhinos is a "crash"?), Activation wins every tie.
+**Minimum to serve: 21/30, all three vetoes clear, then the stranger's Cold Read.** Freshness is the criterion that earns its keep. "The EV driver was charged with assault and battery" scores near the top on the other five and is still a bad answer, because you've heard it. And because chasing freshness can drift into trivia nobody gets (did you know a group of rhinos is a "crash"?), Activation wins every tie.
 
 ## Compatibility
 
@@ -145,6 +150,7 @@ punderstruck/
 ├── SKILL.md                    # The skill
 ├── references/
 │   ├── pipeline-detailed.md    # Step-by-step construction, rubric, the two tests
+│   ├── cold-read.md            # The fresh-reader verdict every line must pass
 │   ├── bonus-modes.md          # Roast, standup, translate, remix, compose, explain, brainstorm
 │   ├── comedy-theory.md        # Why jokes work
 │   ├── pun-taxonomy.md         # Pun mechanisms ranked by real-world performance
@@ -155,7 +161,7 @@ punderstruck/
 │   └── build_package.py        # Builds the upload zip
 ├── tests/                      # Offline tests for the probe
 ├── evals/                      # The blind A/B behind the numbers above
-├── assets/                     # Hero, logo, the double-take
+├── assets/                     # Hero, logo, the double-take, the mode reel
 └── punderstruck.zip            # Ready-to-upload package
 ```
 
